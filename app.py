@@ -17,4 +17,4 @@ def divide(a, b):
 # intentional unused variable — SonarQube will flag this
 def bad_function():
     unused = 42
-    return "hello"
+    return "hello!"
