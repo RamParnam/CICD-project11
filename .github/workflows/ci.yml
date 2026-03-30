@@ -74,6 +74,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: sonar-report-task
+          path: .scannerwork/   
       - name: Check quality gate
         uses: sonarsource/sonarqube-quality-gate-action@master
         timeout-minutes: 5
