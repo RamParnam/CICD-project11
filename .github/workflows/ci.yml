@@ -74,9 +74,18 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: sonar-report-task
-          path: .scannerwork/   
+          path: .scannerwork/  
+
+
+      - name: Debug report-task.txt        # ← add this temporarily
+        run: cat .scannerwork/report-task.txt
+
+
       - name: Check quality gate
         uses: sonarsource/sonarqube-quality-gate-action@master
         timeout-minutes: 5
+        with:
+          scanMetadataReportFile: .scannerwork/report-task.txt
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: https://sonarcloud.io
