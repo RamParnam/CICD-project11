@@ -56,6 +56,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      - name: Upload scan report for quality gate
+        uses: actions/upload-artifact@v4
+        with:
+          name: sonar-report-task
+          path: .scannerwork/report-task.txt
+          if-no-files-found: error
 
   # ─── Stage 3: Quality gate check ─────────────────────────
   quality-gate:
@@ -64,6 +70,10 @@ jobs:
     needs: sonar        # only runs AFTER sonar scan finishes
 
     steps:
+      - name: Download scan report
+        uses: actions/download-artifact@v4
+        with:
+          name: sonar-report-task
       - name: Check quality gate
         uses: sonarsource/sonarqube-quality-gate-action@master
         timeout-minutes: 5
